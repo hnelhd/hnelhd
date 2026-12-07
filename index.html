@@ -2,7 +2,7 @@
 <div id="launch" aria-hidden="true"><div class="sk-top"><i class="sk-logo"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="launch1-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CD4179"/><stop offset="1" stop-color="#A7154E"/></linearGradient><linearGradient id="launch1-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path fill="url(#launch1-g)" d="M9.6.8h12.8c5.8 0 8.8 3 8.8 8.8v12.8c0 5.8-3 8.8-8.8 8.8H9.6C3.8 31.2.8 28.2.8 22.4V9.6C.8 3.8 3.8.8 9.6.8Z"/><path fill="url(#launch1-s)" d="M9.6.8h12.8c5.8 0 8.8 3 8.8 8.8v12.8c0 5.8-3 8.8-8.8 8.8H9.6C3.8 31.2.8 28.2.8 22.4V9.6C.8 3.8 3.8.8 9.6.8Z"/><path fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" d="M5.5 17.2H9.2C10.1 17.2 10.5 14.6 11.6 14.6S13 17.2 13.9 17.2H14.6L17.3 21.4L25.6 9.8"/></svg></i><i class="sk-ln" style="width:118px;height:14px"></i><b></b><i class="sk-btn"></i><i class="sk-btn"></i></div><div class="sk-side"><i class="sk-logo"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="launch2-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CD4179"/><stop offset="1" stop-color="#A7154E"/></linearGradient><linearGradient id="launch2-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path fill="url(#launch2-g)" d="M9.6.8h12.8c5.8 0 8.8 3 8.8 8.8v12.8c0 5.8-3 8.8-8.8 8.8H9.6C3.8 31.2.8 28.2.8 22.4V9.6C.8 3.8 3.8.8 9.6.8Z"/><path fill="url(#launch2-s)" d="M9.6.8h12.8c5.8 0 8.8 3 8.8 8.8v12.8c0 5.8-3 8.8-8.8 8.8H9.6C3.8 31.2.8 28.2.8 22.4V9.6C.8 3.8 3.8.8 9.6.8Z"/><path fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" d="M5.5 17.2H9.2C10.1 17.2 10.5 14.6 11.6 14.6S13 17.2 13.9 17.2H14.6L17.3 21.4L25.6 9.8"/></svg></i><i class="sk-nav"></i><i class="sk-nav"></i><i class="sk-nav"></i><i class="sk-nav"></i><i class="sk-nav"></i><i class="sk-nav"></i></div><div class="sk-main"><i class="sk-ln" style="width:150px;height:10px"></i><i class="sk-ln sk-h"></i><i class="sk-ln" style="width:min(100%,560px)"></i><i class="sk-ln" style="width:min(70%,420px)"></i><div class="sk-grid"><div class="sk-card sk-q"><svg class="sk-ring" viewBox="0 0 120 120" focusable="false"><circle cx="60" cy="60" r="54"/></svg><div class="sk-col"><i class="sk-ln" style="width:90px;height:9px"></i><i class="sk-ln" style="width:90%;height:18px"></i><i class="sk-ln" style="width:70%;height:18px"></i><i class="sk-ln" style="width:55%"></i></div><i class="sk-cta"></i></div><div class="sk-card sk-w"><i class="sk-ln" style="width:90px;height:9px"></i><i class="sk-ln" style="width:60%"></i><i class="sk-ln" style="width:80%"></i></div><div class="sk-card sk-x"><i class="sk-ln" style="width:60%;height:18px"></i><i class="sk-ln" style="width:85%"></i><i class="sk-ln" style="width:75%"></i></div></div></div><div class="sk-tabs"><i></i><i></i><i></i><i></i><i></i></div></div>
 <!--bank:begin-->
 <title>RACP Practice Bank</title>
-<script id="bank-build">window.BANK_BUILD={"channel":"prod","version":"1.4.1","built":"2026-12-07","src":"a644c4ff5061"}</script>
+<script id="bank-build">window.BANK_BUILD={"channel":"prod","version":"1.4.2","built":"2026-12-07","src":"e45998a9d07d"}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <!--web <link rel="preconnect" href="https://fonts.googleapis.com">-->
 <!--web <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>-->
@@ -4820,6 +4820,7 @@ async function initStore(){
     // A page may name a set of documents of its own under the reader's folder (only the beta tools do, app/beta/, to
     // start a beta clean without deleting anything; the production page has no such function and this line does nothing).
     if (typeof window.BANK_STORE_NS === "function"){ try { const ns = await window.BANK_STORE_NS(db, dbBase); if (typeof ns === "string" && ns.indexOf(dbBase) === 0) dbBase = ns; } catch(e){} }
+    try { READER.sync(); } catch(e){}   // the reader's ID, in a document of its own beside progress (311): not waited for, and nothing of progress waits on it
     if (await acctPull()){ ORD = {}; changed = true; }
     save(); whenCalm(wnLoad);
   } catch(e){}
@@ -8939,7 +8940,7 @@ function progStamp(){
   return m > 1e12 ? m : 0;
 }
 const fmtWhen = t => new Date(t).toLocaleString("en-AU", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
-// what a code, file or link holds: progress, and on the site the reader's ID (311), which older versions let be
+// what a code, file or link holds: progress, and the reader's ID (311), which older versions let be
 const exportPayload = () => { let r = null; try { r = READER.out(); } catch(e){} return JSON.stringify(r ? { app: "racp-bank", v: 3, at: Date.now(), prog, reader: r } : { app: "racp-bank", v: 3, at: Date.now(), prog }); };
 function exportName(){ const d = new Date(), p = n => String(n).padStart(2, "0"); return "racp-progress-" + d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()) + ".json"; }
 async function exportFile(say){
@@ -9126,17 +9127,52 @@ function backupNudge(){
    - The journal (780) sends the ID and what the device also holds with each batch, as the device's state.
    It is kept beside progress, never in it (its own key in this browser's local storage): mergeProg rebuilds progress
    from a fixed list of fields, so an older version would drop a field kept inside it, and progress carries nothing
-   for the journal. The claude.ai page keeps no journal: its codes carry no ID, and one in a code it loads is let be.
-   Going back with the Time Machine to before a load takes back what that load brought (READER.back, from 046). */
+   for the journal. The claude.ai page keeps no journal and sends nothing, but keeps and passes on the ID all the same
+   (the owner, 7 Dec 2026): a reader going between claude.ai and several computers on the site stays one reader.
+   Going back with the Time Machine to before a load takes back what that load brought (READER.back, from 046).
+
+   On claude.ai the ID also follows the Claude account (the owner, 7 Dec 2026, on his phone and computer both signed in,
+   and work computers on the site that are not): one small account document, "reader", at the root of the reader's
+   folder (beside the beta tools' own, outside any set a beta starts clean in), so every browser signed in to one
+   account goes by one ID, and a browser that lost its storage gets it back. READER.sync reads it for certain (an
+   error, a wait or an answer from a kept copy is never "nothing there"), merges, and writes either side only if it
+   changed. It is none of progress: flush, acctPull and the lease never touch it, older versions never read it, and a
+   failure here leaves saving exactly as it was. The merge (READER.merge) is a set of IDs with the first and the last
+   time each was seen: the first seen is the ID and the rest are what it also holds, so the board joins them all; an ID
+   the Time Machine took back is kept as a dated removal ("gone") until it is seen again after it. */
 const READER = (function(){
-  const NAME = "racp-reader", ID = /^[A-Za-z0-9_-]{16,40}$/, MAX = 20, R = {};
-  const read = () => { try { const v = JSON.parse(localStorage.getItem(NAME) || "null"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch(e){ return {}; } };
-  const write = v => { try { localStorage.setItem(NAME, JSON.stringify(v)); } catch(e){} };
+  const NAME = "racp-reader", DOC = "reader", ID = /^[A-Za-z0-9_-]{16,40}$/, MAX = 20, KEEP = 50, R = {};
+  let mem = null, lsOff = false;   // a browser that will not store keeps the record in memory for this visit
+  const rec = v => v && typeof v === "object" && !Array.isArray(v) ? v : {};
+  const timesOf = m => { const a = rec(m), out = {}; for (const x in a) if (ID.test(x) && +a[x] > 0) out[x] = +a[x]; return out; };
+  const newest = (m, n) => { const out = {}; Object.keys(m).sort((x, y) => m[y] - m[x] || (x < y ? -1 : 1)).slice(0, n).forEach(x => { out[x] = m[x]; }); return out; };
+  const read = () => {
+    if (!lsOff){ let s = null; try { s = localStorage.getItem(NAME); } catch(e){ lsOff = true; }
+      if (!lsOff){ try { return rec(JSON.parse(s || "null")); } catch(e){ return {}; } } }
+    return rec(mem && JSON.parse(JSON.stringify(mem)));
+  };
+  // when an ID was first seen here (the ID's t, an also entry's time) and last seen (last: only where later)
+  const firstOf = (v, x) => x === v.id ? +v.t || 0 : timesOf(v.also)[x] || 0;
+  const lastOf = (v, x) => Math.max(firstOf(v, x), timesOf(v.last)[x] || 0);
+  // every write keeps the dated removals already stored (an older tab's record has none) and the latest time each ID
+  // it holds was seen, and, unless quiet, has the account brought up to date a moment later
+  const write = (v, quiet) => {
+    const cur = read(), g = timesOf(cur.gone), h = timesOf(v.gone); for (const x in h) if (!(g[x] >= h[x])) g[x] = h[x];
+    if (Object.keys(g).length) v.gone = newest(g, KEEP); else delete v.gone;
+    const a = timesOf(cur.last), b = timesOf(v.last), l = {};
+    Object.keys(timesOf(v.also)).concat(ID.test(v.id || "") ? [v.id] : []).forEach(x => { const t = Math.max(a[x] || 0, b[x] || 0); if (t > firstOf(v, x)) l[x] = t; });
+    if (Object.keys(l).length) v.last = l; else delete v.last;
+    mem = JSON.parse(JSON.stringify(v));
+    try { localStorage.setItem(NAME, JSON.stringify(v)); lsOff = false; } catch(e){ lsOff = true; }
+    if (!quiet) R.soon();
+  };
   const newId = () => { const b = new Uint8Array(16); crypto.getRandomValues(b); return btoa(String.fromCharCode.apply(null, b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
   const holds = P => !!P && Object.keys(P.ans || {}).length + Object.keys(P.srs || {}).length > 0;
-  const alsoOf = v => { const a = v.also && typeof v.also === "object" ? v.also : {}, out = {}; for (const x in a) if (ID.test(x) && x !== v.id && +a[x] > 0) out[x] = +a[x]; return out; };
+  const alive = (v, x) => lastOf(v, x) > (timesOf(v.gone)[x] || 0);   // seen since it was last taken back
+  const alsoOf = v => { const a = timesOf(v.also), out = {}; for (const x in a) if (x !== v.id && alive(v, x)) out[x] = a[x]; return out; };
   const ids = L => (Array.isArray(L) ? L : []).filter(x => typeof x === "string" && ID.test(x));
-  R.on = () => { try { return !!WEB && typeof localStorage !== "undefined" && !!(window.crypto && crypto.getRandomValues); } catch(e){ return false; } };
+  const after = (v, x, now) => Math.max(now, (timesOf(v.gone)[x] || 0) + 1);   // a time an ID taken back before is alive at
+  R.on = () => { try { return typeof localStorage !== "undefined" && !!(window.crypto && crypto.getRandomValues); } catch(e){ return false; } };
   R.holds = holds;
   // this device's ID; made now (unless make is false) when it holds progress and has none. Two tabs that make one at
   // the same moment end with whichever was stored last, and both use that one from then on
@@ -9144,7 +9180,7 @@ const READER = (function(){
     if (!R.on()) return "";
     const v = read(); if (ID.test(v.id || "")) return v.id;
     if (make === false || !holds(prog)) return "";
-    write({ id: newId(), t: Date.now(), also: alsoOf(v) });
+    const id = newId(); write({ id, t: after(v, id, Date.now()), also: alsoOf(v) });
     const w = read(); return ID.test(w.id || "") ? w.id : "";
   };
   // the other IDs this device holds progress of, newest first
@@ -9158,27 +9194,93 @@ const READER = (function(){
     if (!R.on() || !inc || typeof inc !== "object" || !ID.test(inc.id || "")) return "";
     const v = read(), now = Date.now(), theirs = [inc.id].concat(ids(inc.also));
     if (empty && v.id !== inc.id){   // nothing here was anyone's: this device is the code's reader now
-      const also = {}; theirs.slice(1).forEach(x => { if (x !== inc.id) also[x] = now; });
-      write({ id: inc.id, t: now, also, was: { id: ID.test(v.id || "") ? v.id : "", t: +v.t || 0, also: alsoOf(v) } });
+      const also = {}; theirs.slice(1).forEach(x => { if (x !== inc.id) also[x] = after(v, x, now); });
+      write({ id: inc.id, t: after(v, inc.id, now), also, was: { id: ID.test(v.id || "") ? v.id : "", t: +v.t || 0, also: alsoOf(v) } });
       return "took";
     }
-    const id = ID.test(v.id || "") ? v.id : newId(), t = ID.test(v.id || "") ? +v.t || now : now, also = alsoOf(v);
-    let added = 0; theirs.forEach(x => { if (x !== id && !(x in also)){ also[x] = now; added++; } });
-    const out = { id, t, also }; if (v.was) out.was = v.was;
-    if (added || id !== v.id) write(out);
+    const id = ID.test(v.id || "") ? v.id : newId(), t = ID.test(v.id || "") ? +v.t || now : now, also = alsoOf(v), last = {};
+    let added = 0; theirs.forEach(x => { if (x !== id && !(x in also)){ also[x] = after(v, x, now); added++; } else last[x] = now; });   // one held already: seen again now
+    const out = { id, t, also, last }; if (v.was) out.was = v.was;
+    write(out);
     return added ? "linked" : "";
   };
-  // the Time Machine went back to a point kept at time T: what any load since then brought goes too
+  // the Time Machine went back to a point kept at time T: what any load since then brought goes too, and on claude.ai
+  // it goes from the account as well (a dated removal, so another device's copy does not bring it back)
   R.back = function(T){
     if (!R.on() || !(T > 0)) return;
     const v = read(); if (!ID.test(v.id || "")) return;
     let out = { id: v.id, t: +v.t || 0, also: alsoOf(v) };
     if (v.was && out.t > T) out = { id: v.was.id || "", t: +v.was.t || 0, also: v.was.also || {} };   // the ID itself came with a load since then
     else if (v.was) out.was = v.was;
-    const a = {}; for (const x in out.also) if (+out.also[x] <= T && ID.test(x) && x !== out.id) a[x] = +out.also[x];
+    const a = {}, A = timesOf(out.also); for (const x in A) if (A[x] <= T && x !== out.id) a[x] = A[x];
     out.also = a; if (!out.id) delete out.id;
+    const now = Date.now(), had = [v.id].concat(Object.keys(alsoOf(v))), g = {};
+    had.forEach(x => { if (x !== out.id && !(x in a)) g[x] = now; });
+    if (Object.keys(g).length) out.gone = g;
     write(out);
   };
+
+  // ---- the account (claude.ai) ----
+  // Two records as one: every ID either side has seen since it was last taken back (an ID seen again after that counts
+  // again), with the first and the last time it was seen. The first seen is the ID; the rest are what it also holds.
+  // Which IDs a reader holds comes out the same in any order or grouping of merges, and merging again changes nothing.
+  R.merge = function(L, A){
+    L = rec(L); A = rec(A);
+    const gone = {}; [L, A].forEach(v => { const g = timesOf(v.gone); for (const x in g) if (!(gone[x] >= g[x])) gone[x] = g[x]; });
+    const first = {}, last = {}, see = (v, x) => { const f = firstOf(v, x) || 1, l = Math.max(f, lastOf(v, x));
+      if (l > (gone[x] || 0)){ if (!(first[x] <= f)) first[x] = f; if (!(last[x] >= l)) last[x] = l; } };
+    [L, A].forEach(v => { if (ID.test(v.id || "")) see(v, v.id); for (const x in timesOf(v.also)) if (x !== v.id) see(v, x); });
+    const order = Object.keys(first).sort((x, y) => first[x] - first[y] || (x < y ? -1 : 1)), out = {};
+    if (order.length){ out.id = order[0]; out.t = first[order[0]]; }
+    const also = {}; order.slice(1).forEach(x => { also[x] = first[x]; });
+    out.also = {}; const keep = newest(Object.fromEntries(order.slice(1).map(x => [x, last[x]])), KEEP); for (const x in keep) out.also[x] = also[x];
+    const l = {}; order.filter(x => x === out.id || x in out.also).forEach(x => { if (last[x] > first[x]) l[x] = last[x]; });
+    if (Object.keys(l).length) out.last = l;
+    if (Object.keys(gone).length) out.gone = newest(gone, KEEP);
+    return out;
+  };
+  // a record with only what it says: no empty lists, no time without an ID
+  const slim = v => { const o = {}; if (ID.test(v.id || "")){ o.id = v.id; o.t = +v.t || 0; } const a = timesOf(v.also), g = timesOf(v.gone), l = {};
+    Object.keys(a).concat(o.id ? [o.id] : []).forEach(x => { if (lastOf(v, x) > firstOf(v, x)) l[x] = lastOf(v, x); });
+    if (Object.keys(a).length) o.also = a; if (Object.keys(l).length) o.last = l; if (Object.keys(g).length) o.gone = g; if (v.was) o.was = v.was; return o; };
+  const canon = v => JSON.stringify(v, (k, x) => x && typeof x === "object" && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, j) => { o[j] = x[j]; return o; }, {}) : x);
+  const where = () => { try { return typeof db !== "undefined" && db && uid ? { db, path: "data/users/" + uid + "/" + DOC } : null; } catch(e){ return null; } };
+  let syncing = null, again = false, soonT = null;
+  // bring this browser's record and the account's together; "" when the account could not be read for certain or
+  // nothing changed, else what was written ("here", "account" or both)
+  R.sync = function(){
+    if (!R.on() || !where()) return Promise.resolve("");
+    if (syncing){ again = true; return syncing; }
+    syncing = (async () => {
+      let did = "";
+      try {
+        do {
+          again = false;
+          const w = where(); if (!w) break;
+          let doc = null;
+          for (let i = 0; i < 2 && !doc; i++){
+            let late = false;
+            try { const s = await Promise.race([w.db.doc(w.path).get(), new Promise(r => setTimeout(() => { late = true; r(null); }, 8000))]);
+              if (s && !(s.metadata && s.metadata.fromCache)) doc = s.exists ? rec(JSON.parse(JSON.stringify(s.data() || {}))) : {}; } catch(e){}
+            if (!doc && !late && !i) await new Promise(r => setTimeout(r, 250 + Math.random() * 500));
+            if (late) break;
+          }
+          if (!doc) break;   // not read for certain: nothing is written anywhere; the next change, or the next start, tries again
+          const L = read(), m = slim(R.merge(L, doc)), here = Object.assign({}, m);
+          if (L.was && m.id === L.id) here.was = L.was;   // the ID is still the one a load brought: going back can still undo it
+          if (canon(here) !== canon(slim(L))){ write(here, true); if (did.indexOf("here") < 0) did = did ? did + " here" : "here"; }
+          const up = Object.assign({}, doc, { v: 1 }, m);   // what a later version may add is carried; nothing at all to say (an account that never had an ID) is not written
+          ["id", "t", "also", "last", "gone"].forEach(k => { if (!(k in m)) delete up[k]; });
+          if ((Object.keys(m).length || Object.keys(doc).length) && canon(up) !== canon(doc)){
+            try { await w.db.doc(w.path).set(up); if (did.indexOf("account") < 0) did = did ? did + " account" : "account"; } catch(e){} }
+        } while (again);
+      } catch(e){}
+      return did;
+    })();
+    return syncing.finally(() => { syncing = null; if (again){ again = false; R.soon(); } });   // a change that came as it finished
+  };
+  // after this browser's record changed: a moment later, so a load and its links go up as one
+  R.soon = function(){ if (!where()) return; clearTimeout(soonT); soonT = setTimeout(() => { R.sync(); }, 1000); };
   return R;
 })();
 /* ---- progress links: a sync code carried in a link (the owner, 29 Nov 2026) ----
@@ -16045,6 +16147,14 @@ const BOARD = (function(){
   X.LOG = [
     // What's new shows the summary (parts, the wording the owner agreed on 29 Nov 2026) and, folded under it, every change
     // (more). lead: the claude.ai page only (his words): hne.health never sends its readers anywhere else.
+    // 1.4.2 (7 Dec 2026): a patch to 1.4.1 that changes nothing a reader sees; it keeps the reader's hidden ID with them
+    // between the claude.ai page, their Claude account and the site's sync codes (the owner's go, 7 Dec, 9:31 PM: the fix alone,
+    // out sooner than 1.5). Brief and plain, as the standing form asks.
+    { v: "1.4.2", when: "December 2026", title: "A small update",
+      lead: MOVED,
+      parts: [
+      ["Good to know", [
+        { t: "One reader across your devices", ic: "sync", d: "When you carry your progress to another device by sync code, the bank now knows it is still you, and keeps one random number for you instead of one for each device. Nothing you see or do has changed." }]]] },
     // 1.4.1 (7 Dec 2026): a patch to 1.4.0 that changes nothing a reader sees; it readies the review schedule 1.5 plans
     // (the owner's go, 7 Dec, 1:45 to 1:50 PM). Brief and plain, as the standing form asks: no workings a reader never sees.
     { v: "1.4.1", when: "December 2026", title: "A small update",
